@@ -21,7 +21,7 @@ $OutputDirectory = [IO.Path]::GetFullPath($OutputDirectory)
 $files = @(& (Join-Path $SourceDirectory 'scripts/Get-ReleaseFiles.ps1') -SourceDirectory $SourceDirectory)
 $manifest = Import-PowerShellDataFile -LiteralPath (Join-Path $SourceDirectory 'DirTreeStats/DirTreeStats.psd1')
 $version = [version]$manifest.ModuleVersion
-if ($version.Revision -ge 0) { throw 'Release versions must contain exactly major.minor.patch.' }
+if ($version.Build -lt 0 -or $version.Revision -ge 0) { throw 'Release versions must contain exactly major.minor.patch.' }
 $utf8 = [Text.UTF8Encoding]::new($false)
 $entries = [Collections.Generic.SortedDictionary[string,byte[]]]::new([StringComparer]::Ordinal)
 foreach ($file in $files) { $entries.Add($file, [IO.File]::ReadAllBytes((Join-Path $SourceDirectory $file))) }
