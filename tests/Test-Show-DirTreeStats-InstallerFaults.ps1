@@ -7,7 +7,13 @@ $process = $null; $readonlyDirectory = $null; $originalMode = $null
 function Hash([string]$Path) { [Convert]::ToHexString([Security.Cryptography.SHA256]::HashData([IO.File]::ReadAllBytes($Path))) }
 try {
     $package = Join-Path $testRoot 'package'
-    Copy-Item -LiteralPath $ReleaseDirectory -Destination $package -Recurse
+    # Copy only the installation payload; Git metadata can be read-only on Windows.
+    foreach ($relative in @('Install-Show-DirTreeStats.ps1', 'Show-DirTreeStats.ps1',
+            'DirTreeStats/DirTreeStats.psd1', 'DirTreeStats/DirTreeStats.psm1', 'DirTreeStats/DirTreeStats.Engine.cs')) {
+        $destination = Join-Path $package $relative
+        $null = [IO.Directory]::CreateDirectory((Split-Path -Parent $destination))
+        [IO.File]::Copy((Join-Path $ReleaseDirectory $relative), $destination, $false)
+    }
     $sourceModule = Join-Path $package 'DirTreeStats/DirTreeStats.psm1'
     $originalModule = [IO.File]::ReadAllText($sourceModule)
     # Slow only the isolated copied package so the race is deterministic.
