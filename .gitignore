@@ -1,0 +1,10 @@
+# Build artifacts and local state
+/dist/
+/.vs/
+/.vscode/
+*.tmp
+*.bak
+*.log
+settings.json
+.DS_Store
+Thumbs.db

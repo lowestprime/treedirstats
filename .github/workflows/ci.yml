@@ -1,0 +1,60 @@
+name: PowerShell checks
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+    inputs:
+      publish:
+        description: Publish the manifest version after all tests pass
+        type: boolean
+        required: true
+        default: false
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    name: Test (${{ matrix.os }})
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4.3.1
+        with:
+          persist-credentials: false
+      - name: Runtime information
+        shell: pwsh
+        run: $PSVersionTable | Format-List
+      - name: All isolated release gates
+        shell: pwsh
+        run: ./scripts/Test-Release.ps1
+      - name: Build and verify complete release archives
+        shell: pwsh
+        run: ./scripts/Build-Release.ps1 -OutputDirectory (Join-Path $env:RUNNER_TEMP 'treedirstats-build') -SourceCommit $env:GITHUB_SHA | Format-Table
+
+  release:
+    name: Publish verified release
+    needs: test
+    if: github.event_name == 'workflow_dispatch' && inputs.publish && github.ref == 'refs/heads/main' && github.repository == 'lowestprime/treedirstats'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    concurrency:
+      group: treedirstats-public-release
+      cancel-in-progress: false
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4.3.1
+        with:
+          persist-credentials: false
+      - name: Build, upload, verify, and publish
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: ./scripts/Publish-GitHubRelease.ps1 -Repository $env:GITHUB_REPOSITORY -SourceCommit $env:GITHUB_SHA -Confirm:$false

@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="324" viewBox="0 0 1200 324" role="img" aria-labelledby="title description">
+<title id="title">TreeDirStats: colored directory totals from a synthetic fixture</title>
+<desc id="description">Actual command output for five included files totaling 993 KiB. Data is 640 KiB, src is 320 KiB, and docs is 32 KiB. Cache is explicitly excluded and the root is labeled filtered.</desc>
+<rect width="1200" height="324" rx="14" fill="#0d1523"/>
+<path d="M14 0H1186Q1200 0 1200 14V49H0V14Q0 0 14 0" fill="#182438"/>
+<circle cx="24" cy="25" r="6" fill="#ff7381"/><circle cx="46" cy="25" r="6" fill="#ffcc78"/><circle cx="68" cy="25" r="6" fill="#87e1aa"/>
+<text x="94" y="31" fill="#b9c7dc" font-family="monospace" font-size="17">TreeDirStats 3.1.0 · Ocean · Unicode</text>
+<text x="24" y="80" fill="#78d3ff" font-family="monospace" font-size="15">PS&gt; Show-DirTreeStats ./example-project -Level 1 -SortBy Size -Header -Bar -ExcludeDirectory cache</text>
+<text x="24" y="119" xml:space="preserve" font-family="Cascadia Mono,DejaVu Sans Mono,Consolas,monospace" font-size="16"><tspan fill="#60D2FF">Directory              Files        Size  Share of parent      Status</tspan></text>
+<text x="24" y="144" xml:space="preserve" font-family="Cascadia Mono,DejaVu Sans Mono,Consolas,monospace" font-size="16"><tspan fill="#7F91A4">─────────────────────────────────────────────────────────────────────</tspan></text>
+<text x="24" y="169" xml:space="preserve" font-family="Cascadia Mono,DejaVu Sans Mono,Consolas,monospace" font-size="16"><tspan fill="#78D3FF">◆ example-project</tspan><tspan fill="#87E1AA">  [5 files]</tspan><tspan fill="#78D3FF">  993.00 KiB</tspan><tspan fill="#78D3FF">  ██████████</tspan><tspan fill="#78D3FF">  100.0%</tspan><tspan fill="#dce5f1">  </tspan><tspan fill="#FFCC6B">[filtered]</tspan></text>
+<text x="24" y="194" xml:space="preserve" font-family="Cascadia Mono,DejaVu Sans Mono,Consolas,monospace" font-size="16"><tspan fill="#6BBCFF">├── ▸ data       </tspan><tspan fill="#87E1AA">   [1 file]</tspan><tspan fill="#FF7381">  640.00 KiB</tspan><tspan fill="#FF7381">  ██████</tspan><tspan fill="#7F91A4">░░░░</tspan><tspan fill="#FF7381">   64.5%</tspan></text>
+<text x="24" y="219" xml:space="preserve" font-family="Cascadia Mono,DejaVu Sans Mono,Consolas,monospace" font-size="16"><tspan fill="#6BBCFF">├── ▸ src        </tspan><tspan fill="#87E1AA">  [2 files]</tspan><tspan fill="#FFCC78">  320.00 KiB</tspan><tspan fill="#FFCC78">  ███</tspan><tspan fill="#7F91A4">░░░░░░░</tspan><tspan fill="#FFCC78">   32.2%</tspan></text>
+<text x="24" y="244" xml:space="preserve" font-family="Cascadia Mono,DejaVu Sans Mono,Consolas,monospace" font-size="16"><tspan fill="#6BBCFF">└── ▸ docs       </tspan><tspan fill="#87E1AA">   [1 file]</tspan><tspan fill="#92CFFF">   32.00 KiB</tspan><tspan fill="#92CFFF">  </tspan><tspan fill="#7F91A4">░░░░░░░░░░</tspan><tspan fill="#92CFFF">    3.2%</tspan></text>
+<text x="24" y="302" fill="#7f91a4" font-family="monospace" font-size="14">Synthetic fixture · actual command output · logical bytes · colors supplement numeric values and status labels</text>
+</svg>
